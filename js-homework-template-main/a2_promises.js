@@ -30,9 +30,9 @@ function promisify(fn) {
 
 
 // TODO: create wrappers using promisify
-const getUserP   = /* TODO */ null;
-const getOrdersP = /* TODO */ null;
-const getRecsP   = /* TODO */ null;
+const getUserP   = promisify(getUserCB);
+const getOrdersP = promisify(getOrdersCB);
+const getRecsP   = promisify(getRecsCB);
 
 /* ──────────────────────────────────────────────────────────────────────────
    - After fetching user and orders, INSERT a step that rejects with
