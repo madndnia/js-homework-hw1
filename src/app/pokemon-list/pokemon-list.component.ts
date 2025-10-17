@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 
 @Component({
@@ -11,15 +11,16 @@ import { HttpClientModule } from '@angular/common/http';
   styleUrls: ['./pokemon-list.component.css']
 })
 export class PokemonListComponent {
-  pokemons: any[] = [];
+  posts: any[] = [];
   isLoaded = false;
 
   constructor(private http: HttpClient) {}
 
-  loadPokemons() {
-    this.http.get<any>('https://pokeapi.co/api/v2/pokemon?limit=10')
+  loadPosts() {
+    // Новый API: https://jsonplaceholder.typicode.com/posts
+    this.http.get<any[]>('https://jsonplaceholder.typicode.com/posts?_limit=10')
       .subscribe(response => {
-        this.pokemons = response.results;
+        this.posts = response;
         this.isLoaded = true;
       });
   }
